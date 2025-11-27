@@ -1,0 +1,325 @@
+DETAILED FRONTEND PROMPT — Research Journal Management System (React + JS + HTML + CSS ONLY)
+
+Build a complete frontend-only Research Journal Management System using React, JavaScript, HTML, and CSS ONLY. No backend, no external libraries, no frameworks other than React. Store all data in browser localStorage.
+
+💡 Overall Requirements
+
+Create a fully functioning frontend web app named “Research Journal Management System”.
+
+Use React (functional components + Hooks), plain JavaScript, HTML, and CSS ONLY.
+
+No backend, no database — all data must be saved in localStorage and must persist after refresh.
+
+The UI must be responsive, clean, and user-friendly.
+
+Every button must be fully functional as described below.
+
+📌 MAIN FEATURES TO IMPLEMENT
+1. Dashboard Page
+
+A page that displays a list of all research journal entries with:
+
+Title
+
+Authors
+
+Tags
+
+Status
+
+Created / Updated date
+
+Buttons: View | Edit | Delete
+
+Checkbox for Select (used for bulk actions)
+
+2. Add New Journal Entry
+
+Include a button “+ Add Entry” at the top.
+
+When clicked:
+
+Opens a popup/modal form with fields:
+
+Title (required)
+
+Authors (comma-separated)
+
+Abstract
+
+Status (Draft, Published, Submitted, Archived)
+
+Tags (comma-separated)
+
+Notes
+
+On Save:
+
+Validate required fields
+
+Save entry into localStorage
+
+Close modal
+
+Refresh list
+
+Buttons for this form:
+
+Save
+
+Cancel
+
+Validation messages next to required fields
+
+3. View Entry
+
+When clicking View on a card:
+
+Opens a modal/drawer showing full details of the entry
+
+Include buttons:
+
+Edit
+
+Close
+
+Copy Citation (copies a formatted citation to clipboard)
+
+4. Edit Entry
+
+When clicking Edit:
+
+Open the same modal form with all fields pre-filled
+
+On Save:
+
+Update entry
+
+Refresh list
+
+Update updatedAt timestamp
+
+5. Delete Entry
+
+When clicking Delete:
+
+Show a confirmation popup:
+“Are you sure you want to delete this entry?”
+
+On Confirm:
+
+Delete the entry
+
+Store deleted entry temporarily for Undo
+
+Show toast:
+“Entry deleted — Undo?”
+
+Undo must restore the deleted entry
+
+6. Search Bar
+
+A search input in the header to filter entries by:
+
+Title
+
+Authors
+
+Abstract
+
+Search must be:
+
+Live filtered as user types
+
+Case-insensitive
+
+7. Filtering Sidebar
+
+On the left side, provide filters:
+
+Filter by Status
+
+Draft
+
+Published
+
+Submitted
+
+Archived
+
+Filter by Tags (auto-generated from entries)
+
+Sort Options
+
+Newest First
+
+Oldest First
+
+Title A–Z
+
+Title Z–A
+
+All filters must work together and update the UI instantly.
+
+8. Bulk Actions
+
+Each entry card has a checkbox.
+
+When 1 or more entries are selected:
+
+Show a Bulk Actions Bar with:
+
+Delete Selected
+
+Add Tag to Selected
+
+Export Selected (CSV)
+
+9. Export Entries to CSV
+
+Add two export buttons:
+
+Export All
+
+Export Selected
+
+CSV must include:
+
+id
+
+title
+
+authors
+
+tags
+
+status
+
+createdAt
+
+updatedAt
+
+notes
+
+10. Import Entries via JSON
+
+Add an Import JSON button:
+
+User selects a JSON file
+
+Validate structure
+
+Add valid entries to localStorage
+
+Skip invalid entries
+
+Show summary:
+
+X imported
+
+Y skipped
+
+11. Undo Delete
+
+Every delete action (single or bulk) must trigger an Undo toast:
+
+Undo must restore exactly the deleted entries
+
+Undo expires after 8 seconds
+
+12. Responsive Design
+
+Sidebar collapses on mobile
+
+Cards stack vertically
+
+Modals centered
+
+All buttons must remain accessible on small screens
+
+📦 DATA MODEL (use exactly this structure)
+{
+  id: "unique-string",
+  title: "",
+  authors: ["", ""],
+  abstract: "",
+  tags: ["", ""],
+  status: "draft" | "submitted" | "published" | "archived",
+  createdAt: 0,
+  updatedAt: 0,
+  notes: ""
+}
+
+
+Store entries as an array in localStorage under the key:
+
+journal_entries
+
+📁 REQUIRED COMPONENTS
+
+You must create the following React components:
+
+Layout
+
+Header
+
+Sidebar
+
+MainContent
+
+Core Components
+
+EntryList
+
+EntryCard
+
+EntryViewModal
+
+EntryFormModal
+
+ConfirmDeleteModal
+
+BulkActionsBar
+
+Toast / Notification
+
+Utility Components
+
+ImportJSON
+
+ExportCSV
+
+🧪 UI BEHAVIOR REQUIREMENTS
+Every button must:
+
+✔ Have hover and active states
+✔ Have disabled styles where needed
+✔ Perform real actions on click
+✔ Update UI instantly
+✔ Sync changes to localStorage
+
+⚠️ Technical Constraints
+
+No backend APIs
+
+No Node.js required
+
+No external libraries (NO Bootstrap, NO Tailwind, NO Material UI)
+
+Only pure CSS
+
+Only React + JavaScript
+
+Must work by simply opening index.html
+
+🎨 Styling Requirements
+
+Clean, modern layout
+
+Use CSS Flexbox and Grid
+
+Use color variables
+
+Use smooth transitions for modals
+
+Provide dark/light mode toggle (optional but preferred)
